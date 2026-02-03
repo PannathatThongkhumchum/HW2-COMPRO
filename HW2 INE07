@@ -1,0 +1,29 @@
+def longest_unique_word_sequence(words: list[list[str]]) -> tuple:
+    words = [w for row in words for w in row]
+
+    duplication = {}
+    first = 0
+    max_length = 0
+    max_sequences = []
+
+    for i, word in enumerate(words):
+        if word in duplication and duplication[word] >= first:
+            first = duplication[word] + 1
+        duplication[word] = i
+
+        current_length = i - first + 1
+        if current_length > max_length:
+            max_length = current_length
+            max_sequences = [words[first:i + 1]]
+        elif current_length == max_length:
+            max_sequences.append(words[first:i + 1])
+        
+    return max_length, max_sequences
+
+words = [["apple", "banana"], ["apple"], ["cherry", "banana"]]
+print(longest_unique_word_sequence(words))
+# ผลลัพธ์: (3, [['banana', 'apple', 'cherry'], ['apple', 'cherry', 'banana']])
+
+words2 = [["dog", "cat"], ["mouse", "cat"], ["bird", "dog"]]
+print(longest_unique_word_sequence(words2))
+# ผลลัพธ์: (4, [['mouse', 'cat', 'bird', 'dog']])
